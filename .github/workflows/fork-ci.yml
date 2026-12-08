@@ -94,7 +94,11 @@ jobs:
       # Upstream's own install step: pins npm to config/ci/toolchain.json (tests assert it)
       # and caches node_modules. A plain `npm ci` used the runner's newer npm and failed
       # the 21 onnx-install-env tests that pin it.
+      # The unit suite spawns the lockfile-pinned Bun (repo-checks-isolate-datadir); this
+      # profile runs Bun's install script, which plain --ignore-scripts installs skip.
       - uses: ./.github/actions/npm-ci-retry
+        with:
+          install-scripts-profile: ci-bun-gates
       - run: npm run test:unit:ci:shard
 
   serial:
@@ -118,7 +122,11 @@ jobs:
       # Upstream's own install step: pins npm to config/ci/toolchain.json (tests assert it)
       # and caches node_modules. A plain `npm ci` used the runner's newer npm and failed
       # the 21 onnx-install-env tests that pin it.
+      # The unit suite spawns the lockfile-pinned Bun (repo-checks-isolate-datadir); this
+      # profile runs Bun's install script, which plain --ignore-scripts installs skip.
       - uses: ./.github/actions/npm-ci-retry
+        with:
+          install-scripts-profile: ci-bun-gates
       - run: npm run test:unit:serial
 
   image:

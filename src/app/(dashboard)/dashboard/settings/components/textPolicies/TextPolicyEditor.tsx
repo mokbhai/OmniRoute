@@ -9,12 +9,14 @@ import {
   Collapsible,
   ConfirmModal,
   Input,
+  NumberInput,
   ModelSelectField,
   Select,
   Textarea,
   Toggle,
 } from "@/shared/components";
 
+import { fieldNumber, fieldText } from "../numberFieldText";
 import type { PolicySummary } from "./textPoliciesApi";
 import {
   formatTermLines,
@@ -189,28 +191,28 @@ export default function TextPolicyEditor({
         </section>
 
         <section className="space-y-2">
-          <h3 className="text-sm">{t("textPolicyBandTitle")}</h3>
+          <h3 className="ci-heading" data-size="sm">
+            {t("textPolicyBandTitle")}
+          </h3>
           <p className="text-xs text-text-muted">{t("textPolicyBandDesc")}</p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <Input
-              type="number"
+            <NumberInput
               min={0}
               max={1000}
               label={t("textPolicyLowThreshold")}
               hint={t("textPolicyLowThresholdHint")}
-              value={form.lowThreshold}
+              value={fieldNumber(form.lowThreshold)}
               data-testid="tpol-low"
-              onChange={(event) => set({ lowThreshold: event.target.value })}
+              onValueChange={(next) => set({ lowThreshold: fieldText(next) })}
             />
-            <Input
-              type="number"
+            <NumberInput
               min={0}
               max={1000}
               label={t("textPolicyHighThreshold")}
               hint={t("textPolicyHighThresholdHint")}
-              value={form.highThreshold}
+              value={fieldNumber(form.highThreshold)}
               data-testid="tpol-high"
-              onChange={(event) => set({ highThreshold: event.target.value })}
+              onValueChange={(next) => set({ highThreshold: fieldText(next) })}
             />
           </div>
         </section>
@@ -225,15 +227,14 @@ export default function TextPolicyEditor({
             testId="tpol-moderator"
             onChange={(value) => set({ moderatorModel: value })}
           />
-          <Input
-            type="number"
+          <NumberInput
             min={0}
             max={1}
             step={0.05}
             label={t("textPolicyModeratorThreshold")}
             hint={t("textPolicyModeratorThresholdHint")}
-            value={form.moderationScoreThreshold}
-            onChange={(event) => set({ moderationScoreThreshold: event.target.value })}
+            value={fieldNumber(form.moderationScoreThreshold)}
+            onValueChange={(next) => set({ moderationScoreThreshold: fieldText(next) })}
           />
           <p className="text-xs text-text-muted md:col-span-2">{t("textPolicyModeratorHint")}</p>
         </section>
@@ -246,27 +247,25 @@ export default function TextPolicyEditor({
             options={learnOptions}
             onChange={(event) => set({ learnMode: event.target.value })}
           />
-          <Input
-            type="number"
+          <NumberInput
             min={1}
             max={100}
             label={t("textPolicyLearnMinHits")}
             hint={t("textPolicyLearnMinHitsHint")}
-            value={form.learnMinHits}
+            value={fieldNumber(form.learnMinHits)}
             disabled={form.learnMode !== "auto"}
-            onChange={(event) => set({ learnMinHits: event.target.value })}
+            onValueChange={(next) => set({ learnMinHits: fieldText(next) })}
           />
-          <Input
-            type="number"
+          <NumberInput
             min={0}
             max={1}
             step={0.05}
             label={t("textPolicyLearnMinScore")}
             hint={t("textPolicyLearnMinScoreHint")}
-            value={form.learnMinModeratorScore}
+            value={fieldNumber(form.learnMinModeratorScore)}
             disabled={form.learnMode === "off"}
             data-testid="tpol-learn-min-score"
-            onChange={(event) => set({ learnMinModeratorScore: event.target.value })}
+            onValueChange={(next) => set({ learnMinModeratorScore: fieldText(next) })}
           />
           <Input
             label={t("textPolicyTranslateLanguages")}
@@ -347,15 +346,14 @@ export default function TextPolicyEditor({
               value={form.stopWords}
               onChange={(event) => set({ stopWords: event.target.value })}
             />
-            <Input
-              type="number"
+            <NumberInput
               min={0}
               max={1000}
               label={t("textPolicyPriority")}
               hint={t("textPolicyPriorityHint")}
               placeholder={String(policy.priority)}
-              value={form.priority}
-              onChange={(event) => set({ priority: event.target.value })}
+              value={fieldNumber(form.priority)}
+              onValueChange={(next) => set({ priority: fieldText(next) })}
             />
           </div>
         </Collapsible>

@@ -93,10 +93,7 @@ export default function TextPolicyTryIt({ policyId, apiKeys }: TextPolicyTryItPr
         )}
 
         {decision && (
-          <div
-            className="space-y-3 rounded-md border border-border p-3"
-            data-testid="tpol-try-result"
-          >
+          <Card.Section className="space-y-3" data-testid="tpol-try-result">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant={decision.violation ? "error" : "success"}>
                 {decision.violation ? t("textPolicyTryViolation") : t("textPolicyTryClean")}
@@ -143,7 +140,7 @@ export default function TextPolicyTryIt({ policyId, apiKeys }: TextPolicyTryItPr
                 terms={decision.ignoredTerms.map((entry) => `${entry.term} (${entry.category})`)}
               />
             )}
-          </div>
+          </Card.Section>
         )}
       </div>
     </Card>

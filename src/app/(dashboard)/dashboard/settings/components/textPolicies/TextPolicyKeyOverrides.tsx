@@ -3,8 +3,9 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { Button, Card, Input, Select } from "@/shared/components";
+import { Button, Card, Input, NumberInput, Select } from "@/shared/components";
 
+import { fieldNumber, fieldText } from "../numberFieldText";
 import type { ApiKeyOption, PolicyConfigView } from "./textPoliciesApi";
 import { parseOptionalNumber } from "./textPolicyForm";
 
@@ -172,19 +173,17 @@ export default function TextPolicyKeyOverrides({
                 ]}
                 onChange={(event) => set({ mode: event.target.value })}
               />
-              <Input
-                type="number"
+              <NumberInput
                 label={t("textPolicyLowThreshold")}
                 placeholder={inheritLabel(String(global.lowThreshold))}
-                value={form.lowThreshold}
-                onChange={(event) => set({ lowThreshold: event.target.value })}
+                value={fieldNumber(form.lowThreshold)}
+                onValueChange={(next) => set({ lowThreshold: fieldText(next) })}
               />
-              <Input
-                type="number"
+              <NumberInput
                 label={t("textPolicyHighThreshold")}
                 placeholder={inheritLabel(String(global.highThreshold))}
-                value={form.highThreshold}
-                onChange={(event) => set({ highThreshold: event.target.value })}
+                value={fieldNumber(form.highThreshold)}
+                onValueChange={(next) => set({ highThreshold: fieldText(next) })}
               />
               <Input
                 label={t("textPolicyModerator")}
@@ -192,13 +191,12 @@ export default function TextPolicyKeyOverrides({
                 value={form.moderatorModel}
                 onChange={(event) => set({ moderatorModel: event.target.value })}
               />
-              <Input
-                type="number"
+              <NumberInput
                 step={0.05}
                 label={t("textPolicyModeratorThreshold")}
                 placeholder={inheritLabel(String(global.moderationScoreThreshold))}
-                value={form.moderationScoreThreshold}
-                onChange={(event) => set({ moderationScoreThreshold: event.target.value })}
+                value={fieldNumber(form.moderationScoreThreshold)}
+                onValueChange={(next) => set({ moderationScoreThreshold: fieldText(next) })}
               />
               <Input
                 label={t("textPolicyRerouteTarget")}
@@ -222,12 +220,11 @@ export default function TextPolicyKeyOverrides({
                 ]}
                 onChange={(event) => set({ learnMode: event.target.value })}
               />
-              <Input
-                type="number"
+              <NumberInput
                 label={t("textPolicyLearnMinHits")}
                 placeholder={inheritLabel(String(global.learnMinHits))}
-                value={form.learnMinHits}
-                onChange={(event) => set({ learnMinHits: event.target.value })}
+                value={fieldNumber(form.learnMinHits)}
+                onValueChange={(next) => set({ learnMinHits: fieldText(next) })}
               />
             </div>
 
